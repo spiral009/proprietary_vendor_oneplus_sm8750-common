@@ -490,6 +490,7 @@ PRODUCT_PACKAGES += \
     libhdrdynamic \
     libhdrdynamicootf \
     libhdrvivid \
+    libhistogram \
     libhwcsensor \
     libidl \
     libintervmipc \
@@ -598,6 +599,7 @@ PRODUCT_PACKAGES += \
     libqdcm-json-mode-parser \
     libqdcm-mode-parser \
     libqdi \
+    libqdutils \
     libqesdk2_0 \
     libqesdk_manager \
     libqesdoem_query_sys \
@@ -638,11 +640,16 @@ PRODUCT_PACKAGES += \
     libscveObjectSegmentation \
     libscveObjectTracker \
     libscveObjectTracker_stub \
+    libsdedrm \
     libsdm-brightnessaware-parser \
     libsdm-color \
     libsdm-colormgr-algo \
     libsdm-disp-vndapis \
+    libsdmclient \
+    libsdmcore \
+    libsdmdal \
     libsdmextension \
+    libsdmutils \
     libsdsprpc \
     libseclog \
     libsensorcal \
@@ -891,9 +898,8 @@ PRODUCT_PACKAGES += \
     libaiboost_te \
     libaiboost_ubwc \
     libc2filterplugin \
-    libclstc_color_feature \
     libdisplayfossfeature_nature \
-    libdolbyclstc \
+    libdisplaysharpness \
     libdolbydecoderprocessor \
     libdolbyeglcore \
     libdolbyencoderprocessor \
@@ -945,7 +951,6 @@ PRODUCT_PACKAGES += \
     dpmapi \
     android.hardware.drm-service.xml \
     android.hardware.security.keymint-service-qti.xml \
-    audioeffectservice_qti.xml \
     bluetooth-finder.xml \
     bluetooth_hci.xml \
     bluetooth_sar.xml \
@@ -956,7 +961,6 @@ PRODUCT_PACKAGES += \
     cacert-saidl.xml \
     datafactoryservice-saidl.xml \
     dpm-saidl.xml \
-    manifest_audiocorehal_default.xml \
     manifest_btaudiocoreservices_qti.xml \
     manifest_identity_credential.xml \
     mwqem-saidl.xml \
@@ -1005,6 +1009,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.alarm-service \
     vendor.qti.hardware.capabilityconfigstore-service \
     vendor.qti.hardware.display.color-service \
+    vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.minkipcbinder@1.0-service \
     vendor.qti.hardware.perf2-hal-service \
     vendor.qti.hardware.qseecom@1.0-service \

@@ -691,28 +691,6 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/hw/libaudiocorehal.default.so",
             ],
-            shared_libs: [
-                "libaudioaidlcommon",
-                "android.hardware.audio.core-V2-ndk",
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "liblog",
-                "libxml2",
-                "libaudioutils",
-                "libutils",
-                "android.hardware.common-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "libmedia_helper",
-                "libstagefright_foundation",
-                "libhidlbase",
-                "libhardware",
-                "libfmq",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
         },
     },
     compile_multilib: "64",
@@ -720,6 +698,9 @@ cc_prebuilt_library_shared {
     relative_install_path: "hw",
     prefer: true,
     soc_specific: true,
+    required: [
+        "manifest_audiocorehal_default.xml",
+    ],
 }
 
 cc_prebuilt_library_shared {
@@ -732,36 +713,6 @@ cc_prebuilt_library_shared {
         android_arm64: {
             srcs: [
                 "proprietary/vendor/lib64/hw/libaudiocorehal.qti.so",
-            ],
-            shared_libs: [
-                "libaudioaidlcommon",
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "liblog",
-                "libhidlbase",
-                "libhardware",
-                "libfmq",
-                "libmedia_helper",
-                "libstagefright_foundation",
-                "libutils",
-                "libaudioutils",
-                "libxml2",
-                "android.hardware.common-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "android.hardware.audio.core-V2-ndk",
-                "android.hardware.audio.effect-V2-ndk",
-                "android.hardware.audio.core.sounddose-V2-ndk",
-                "libar-pal",
-                "libaudioplatformconverter.qti",
-                "qti-audio-types-aidl-V1-ndk",
-                "libdiag",
-                "android.hardware.audio.common-V3-ndk",
-                "libaudio_aidl_conversion_common_ndk_prebuilt",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
             ],
         },
     },
@@ -783,29 +734,16 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/hw/libaudioeffecthal.qti.so",
             ],
-            shared_libs: [
-                "android.hardware.audio.effect-V2-ndk",
-                "android.hardware.common-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "android.hardware.common.fmq-V1-ndk",
-                "libaudioaidlcommon",
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "libfmq",
-                "libutils",
-                "libtinyxml2",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
         },
     },
     compile_multilib: "64",
+    check_elf_files: false,
     relative_install_path: "hw",
     prefer: true,
     soc_specific: true,
+    required: [
+        "audioeffectservice_qti.xml",
+    ],
 }
 
 cc_prebuilt_library_shared {
@@ -2136,20 +2074,10 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/libaudioplatformconverter.qti.so",
             ],
-            shared_libs: [
-                "libbase",
-                "libstagefright_foundation",
-                "android.hardware.audio.core-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "libar-pal",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
         },
     },
     compile_multilib: "64",
+    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
@@ -3804,6 +3732,35 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libutils",
                 "libdisplayskuutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libhistogram",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libhistogram.so",
+            ],
+            shared_libs: [
+                "libdrm",
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libbase",
                 "libc++",
                 "libc",
                 "libm",
@@ -7079,6 +7036,39 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libqdutils",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libqdutils.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libbinder",
+                "libqservice",
+                "libgralloctypes",
+                "android.hardware.graphics.common@1.2",
+                "android.hardware.graphics.mapper@4.0",
+                "libhidlbase",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libqesdk2_0",
     owner: "oneplus",
     strip: {
@@ -8262,6 +8252,36 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libsdedrm",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdedrm.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdrm",
+                "libdrmutils",
+                "libdisplaydebug",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libsdm-brightnessaware-parser",
     owner: "oneplus",
     strip: {
@@ -8378,6 +8398,121 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libsdmclient",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdmclient.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libsdmcore",
+                "libdisplaydebug",
+                "libsdmutils",
+                "libdrm",
+                "libtinyxml2",
+                "libsdmdal",
+                "libcwb_qcom_aidl",
+                "vendor.oplus.hardware.cwb-V1-ndk",
+                "libhidlbase",
+                "vendor.qti.hardware.display.config-V12-ndk",
+                "libui",
+                "libhwcsensor",
+                "android.frameworks.sensorservice-V1-ndk",
+                "libsensorndkbridge",
+                "vendor.oplus.hardware.displaycolorfeature-V1-ndk",
+                "libbinder",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdmcore",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdmcore.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libdisplaydebug",
+                "libsdmutils",
+                "libdrm",
+                "libdrmutils",
+                "libsdedrm",
+                "libsdmdal",
+                "libxml2",
+                "vendor.oplus.hardware.displaypanelfeature-V1-ndk",
+                "libbinder",
+                "libbinder_ndk",
+                "android.frameworks.stats-V1-ndk",
+                "libolc_vnd",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdmdal",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdmdal.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdisplaydebug",
+                "libsdmutils",
+                "libdrm",
+                "libdrmutils",
+                "libsdedrm",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libsdmextension",
     owner: "oneplus",
     strip: {
@@ -8410,11 +8545,41 @@ cc_prebuilt_library_shared {
                 "libhidltransport",
                 "libcutils",
                 "libminksocket_vendor",
+                "android.hardware.thermal@1.0",
+                "android.hardware.thermal@2.0",
                 "libqrtr",
                 "android.hardware.thermal-V1-ndk",
                 "libbinder",
                 "libbinder_ndk",
                 "libjsoncpp",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libsdmutils",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsdmutils.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libdisplaydebug",
                 "libc++",
                 "libc",
                 "libm",
@@ -11230,26 +11395,10 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/soundfx/libqcompostprocbundle.so",
             ],
-            shared_libs: [
-                "android.hardware.audio.effect-V2-ndk",
-                "android.hardware.common-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "android.hardware.common.fmq-V1-ndk",
-                "libaudioaidlcommon",
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "libfmq",
-                "libutils",
-                "libar-pal",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
         },
     },
     compile_multilib: "64",
+    check_elf_files: false,
     relative_install_path: "soundfx",
     prefer: true,
     soc_specific: true,
@@ -11266,26 +11415,10 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/soundfx/libqcomvisualizer.so",
             ],
-            shared_libs: [
-                "android.hardware.audio.effect-V2-ndk",
-                "android.hardware.common-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "android.hardware.common.fmq-V1-ndk",
-                "libaudioaidlcommon",
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "libfmq",
-                "libutils",
-                "libar-pal",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
         },
     },
     compile_multilib: "64",
+    check_elf_files: false,
     relative_install_path: "soundfx",
     prefer: true,
     soc_specific: true,
@@ -11302,25 +11435,10 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/soundfx/libqcomvoiceprocessing.so",
             ],
-            shared_libs: [
-                "android.hardware.audio.effect-V2-ndk",
-                "android.hardware.common-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "android.hardware.common.fmq-V1-ndk",
-                "libaudioaidlcommon",
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "libfmq",
-                "libutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
         },
     },
     compile_multilib: "64",
+    check_elf_files: false,
     relative_install_path: "soundfx",
     prefer: true,
     soc_specific: true,
@@ -11337,27 +11455,10 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/soundfx/libquasar.so",
             ],
-            shared_libs: [
-                "android.hardware.audio.effect-V2-ndk",
-                "android.hardware.common-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "android.hardware.common.fmq-V1-ndk",
-                "libaudioaidlcommon",
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "libfmq",
-                "libutils",
-                "libaudioutils",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
         },
     },
     compile_multilib: "64",
+    check_elf_files: false,
     relative_install_path: "soundfx",
     prefer: true,
     soc_specific: true,
@@ -11414,26 +11515,10 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib64/soundfx/libvolumelistener.so",
             ],
-            shared_libs: [
-                "android.hardware.audio.effect-V2-ndk",
-                "android.hardware.common-V2-ndk",
-                "android.media.audio.common.types-V3-ndk",
-                "android.hardware.common.fmq-V1-ndk",
-                "libaudioaidlcommon",
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "libfmq",
-                "libutils",
-                "libar-pal",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
         },
     },
     compile_multilib: "64",
+    check_elf_files: false,
     relative_install_path: "soundfx",
     prefer: true,
     soc_specific: true,
@@ -14020,14 +14105,14 @@ cc_prebuilt_library_shared {
                 "libandroid_runtime",
                 "libui",
                 "libinput",
-                "libbinder",
-                "libgui",
                 "libnativehelper",
                 "libutils",
                 "liblog",
                 "libwfdclient",
                 "libhidlbase",
                 "libhidlmemory",
+                "libbinder",
+                "libgui",
                 "android.hidl.base@1.0",
                 "android.hidl.token@1.0-utils",
                 "android.hardware.graphics.common@1.0",
@@ -14206,6 +14291,8 @@ cc_prebuilt_library_shared {
                 "libmmosal",
                 "libutils",
                 "liblog",
+                "libcutils",
+                "libwfdconfigutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -15177,41 +15264,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libclstc_color_feature",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/odm/lib64/libclstc_color_feature.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "libutils",
-                "libdisplaydebug",
-                "libbinder",
-                "libsdmutils",
-                "libqservice",
-                "libtinyxml2",
-                "libbinder_ndk",
-                "vendor.oplus.hardware.displaycolorfeature-V1-ndk",
-                "libdisplayfossfeature_nature",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    device_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libdisplayfossfeature_nature",
     owner: "oneplus",
     strip: {
@@ -15242,7 +15294,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libdolbyclstc",
+    name: "libdisplaysharpness",
     owner: "oneplus",
     strip: {
         none: true,
@@ -15250,14 +15302,20 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/odm/lib64/libdolbyclstc.so",
+                "proprietary/odm/lib64/libdisplaysharpness.so",
             ],
             shared_libs: [
                 "liblog",
-                "libutils",
                 "libcutils",
-                "libsensorndkbridge",
+                "libutils",
+                "libdisplaydebug",
+                "libbinder",
+                "libsdmutils",
+                "libqservice",
+                "libtinyxml2",
                 "libbinder_ndk",
+                "vendor.oplus.hardware.displaycolorfeature-V1-ndk",
+                "libdisplayfossfeature_nature",
                 "libc++",
                 "libc",
                 "libm",
@@ -16196,15 +16254,6 @@ prebuilt_etc_xml {
 }
 
 prebuilt_etc_xml {
-    name: "audioeffectservice_qti.xml",
-    owner: "oneplus",
-    src: "proprietary/vendor/etc/vintf/manifest/audioeffectservice_qti.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
     name: "bluetooth-finder.xml",
     owner: "oneplus",
     src: "proprietary/vendor/etc/vintf/manifest/bluetooth-finder.xml",
@@ -16289,15 +16338,6 @@ prebuilt_etc_xml {
     name: "dpm-saidl.xml",
     owner: "oneplus",
     src: "proprietary/vendor/etc/vintf/manifest/dpm-saidl.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
-    name: "manifest_audiocorehal_default.xml",
-    owner: "oneplus",
-    src: "proprietary/vendor/etc/vintf/manifest/manifest_audiocorehal_default.xml",
     filename_from_src: true,
     sub_dir: "vintf/manifest",
     soc_specific: true,
@@ -17198,6 +17238,30 @@ cc_prebuilt_binary {
     prefer: true,
     relative_install_path: "hw",
     soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.display.composer-service",
+    owner: "oneplus",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/vendor.qti.hardware.display.composer-service",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+    required: [
+        "vendor.qti.hardware.display.composer-service.rc",
+        "vendor.qti.hardware.display.composer-service.xml",
+    ],
 }
 
 cc_prebuilt_binary {
@@ -18901,7 +18965,6 @@ cc_prebuilt_binary {
                 "proprietary/system_ext/bin/wfdservice64",
             ],
             shared_libs: [
-                "libwfdservice_shim",
                 "liblog",
                 "libutils",
                 "libcutils",
