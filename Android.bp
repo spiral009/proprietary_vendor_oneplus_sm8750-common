@@ -14550,6 +14550,7 @@ prebuilt_etc_xml {
     soc_specific: true,
 }
 
+
 prebuilt_etc_xml {
     name: "manifest_btaudiocoreservices_qti.xml",
     owner: "oneplus",
